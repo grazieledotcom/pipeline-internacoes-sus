@@ -14,14 +14,33 @@ Projeto de engenharia de dados que organiza dados públicos de internações hos
 
 ```
 pipeline-internacoes-sus/
-├── README.md        # Apresentação do projeto
-├── requirements.txt # Bibliotecas Python necessárias
-├── .gitignore       # Arquivos que não devem ir para o GitHub
-├── dados/           # Arquivos de entrada (não versionados)
-├── scripts/         # Código do pipeline
-├── testes/          # Testes automatizados
-└── docs/            # Documentação e decisões técnicas
+├── README.md              # Apresentação do projeto
+├── requirements.txt       # Bibliotecas Python necessárias
+├── .gitignore             # Arquivos que não devem ir para o GitHub
+├── dados/                 # Arquivos de entrada (não versionados)
+├── scripts/
+│   ├── ingestao.py        # Leitura dos arquivos
+│   └── qualidade.py       # Cálculo da taxa e regras de qualidade
+├── testes/
+│   ├── test_ingestao.py
+│   └── test_qualidade.py
+└── docs/
+    ├── arquitetura.md     # Desenho do pipeline e decisões técnicas
+    └── qualidade-dados.md # Achados da checagem de qualidade
 ```
+
+## Resultados
+
+A primeira etapa do pipeline foi a checagem de qualidade sobre o indicador MRB.4.01 (taxa de internação hospitalar por causas externas, SUS).
+
+- **3.342.068 linhas** analisadas.
+- **149.304 linhas** (cerca de 4,5%) em que a soma dos tipos de causa não bate com o total de internações.
+- **Nenhuma linha** com soma menor que o total. Em todos os casos, a soma fica igual ou acima do total, e a diferença mais comum é de exatamente 1.
+- As diferenças se concentram nos primeiros anos da série.
+
+A regra e os números completos estão em [docs/qualidade-dados.md](docs/qualidade-dados.md).
+
+![Painel de qualidade dos dados](docs/painel.png)
 
 ## Como executar
 
@@ -33,12 +52,18 @@ source .venv/bin/activate   # no Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-2. Coloque um arquivo CSV de exemplo em `dados/` (por exemplo, `internacoes_exemplo.csv`).
+2. Baixe um arquivo CSV do [Portal de Dados Abertos do SUS](https://dadosabertos.saude.gov.br) e salve em `dados/`.
 
-3. Rode o script de ingestão:
+3. Rode os testes:
 
 ```bash
-python scripts/ingestao.py dados/internacoes_exemplo.csv
+python -m pytest testes
+```
+
+4. Rode o script de ingestão, trocando `NOME_DO_ARQUIVO.csv` pelo nome do seu arquivo:
+
+```bash
+python scripts/ingestao.py dados/NOME_DO_ARQUIVO.csv
 ```
 
 ## Status
@@ -47,12 +72,14 @@ python scripts/ingestao.py dados/internacoes_exemplo.csv
 - [ ] Ingestão dos arquivos do DATASUS
 - [ ] Camada silver (limpeza e padronização)
 - [ ] Camada gold (indicadores)
-- [ ] Testes de qualidade de dados
+- [x] Testes de qualidade de dados
 - [ ] Painel de visualização
 
 ## Tecnologias
 
 - Python
+- Pandas
+- Pytest
 - SQL
 - DuckDB (planejado)
 - dbt (planejado)

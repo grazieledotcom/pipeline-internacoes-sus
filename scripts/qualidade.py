@@ -19,6 +19,16 @@ def linhas_com_soma_incorreta(df: pd.DataFrame) -> pd.DataFrame:
     return df[soma != df[COL_TOTAL]]
 
 
+def diferenca_soma(df: pd.DataFrame) -> pd.Series:
+    """Diferença entre a soma dos tipos e o total (positiva quando a soma passa do total)."""
+    return df[colunas_tipos(df)].sum(axis=1) - df[COL_TOTAL]
+
+
+def linhas_com_soma_menor_que_total(df: pd.DataFrame) -> pd.DataFrame:
+    """Linhas em que a soma dos tipos é menor que o total. Esse caso não deveria existir."""
+    return df[diferenca_soma(df) < 0]
+
+
 def calcular_taxa(df: pd.DataFrame) -> pd.Series:
     """Taxa de internação por 100 mil habitantes: numerador ÷ denominador × multiplicador."""
     return df[COL_TOTAL] / df[COL_POPULACAO] * df[COL_MULTIPLICADOR]

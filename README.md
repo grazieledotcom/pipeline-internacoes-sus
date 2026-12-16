@@ -73,7 +73,7 @@ python scripts/ingestao.py dados/NOME_DO_ARQUIVO.csv
 - [x] Camada silver (limpeza e padronização)
 - [x] Camada gold (indicadores)
 - [x] Testes de qualidade de dados
-- [ ] Painel de visualização
+- [x] Painel de visualização
 
 ## Tecnologias
 

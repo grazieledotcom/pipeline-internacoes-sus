@@ -71,7 +71,7 @@ python scripts/ingestao.py dados/NOME_DO_ARQUIVO.csv
 - [x] Estrutura inicial do projeto
 - [x] Ingestão dos arquivos do DATASUS
 - [x] Camada silver (limpeza e padronização)
-- [ ] Camada gold (indicadores)
+- [x] Camada gold (indicadores)
 - [x] Testes de qualidade de dados
 - [ ] Painel de visualização
 

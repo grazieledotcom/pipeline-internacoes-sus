@@ -6,3 +6,4 @@ __pycache__/
 *.key
 dados/*.csv
 dados/bronze/
+dados/gold/

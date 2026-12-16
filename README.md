@@ -1,5 +1,7 @@
 # Pipeline de internações hospitalares (SUS)
 
+> **Painel online:** https://grazieledotcom.github.io/pipeline-internacoes-sus/
+
 Projeto de engenharia de dados que organiza dados públicos de internações hospitalares do SUS (DATASUS) em camadas de tratamento e prepara tabelas prontas para análise.
 
 > Este projeto usa apenas dados públicos ou sintéticos. Nenhum dado real de paciente deve ser enviado ao repositório.

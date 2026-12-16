@@ -19,13 +19,20 @@ pipeline-internacoes-sus/
 ├── .gitignore             # Arquivos que não devem ir para o GitHub
 ├── dados/                 # Arquivos de entrada (não versionados)
 ├── scripts/
-│   ├── ingestao.py        # Leitura dos arquivos
+│   ├── ingestao.py        # Camada bronze: leitura e validação do CSV
+│   ├── silver.py          # Camada silver: limpeza e padronização
+│   ├── gold.py            # Camada gold: indicadores por ano e por sexo
+│   ├── painel.py          # Gera o painel HTML a partir da gold
 │   └── qualidade.py       # Cálculo da taxa e regras de qualidade
 ├── testes/
 │   ├── test_ingestao.py
+│   ├── test_silver.py
+│   ├── test_gold.py
+│   ├── test_painel.py
 │   └── test_qualidade.py
 └── docs/
     ├── arquitetura.md     # Desenho do pipeline e decisões técnicas
+    ├── painel.html        # Painel de internações por ano
     └── qualidade-dados.md # Achados da checagem de qualidade
 ```
 
@@ -54,16 +61,28 @@ pip install -r requirements.txt
 
 2. Baixe um arquivo CSV do [Portal de Dados Abertos do SUS](https://dadosabertos.saude.gov.br) e salve em `dados/`.
 
-3. Rode os testes:
+3. Gere a camada bronze (ingestão), trocando `NOME_DO_ARQUIVO.csv` pelo nome do seu arquivo:
+
+```bash
+python -m scripts.ingestao dados/NOME_DO_ARQUIVO.csv
+```
+
+4. Gere a camada gold (indicadores por ano e por sexo):
+
+```bash
+python -m scripts.gold
+```
+
+5. Gere o painel, que cria o arquivo `docs/painel.html`:
+
+```bash
+python -m scripts.painel
+```
+
+6. Rode os testes:
 
 ```bash
 python -m pytest testes
-```
-
-4. Rode o script de ingestão, trocando `NOME_DO_ARQUIVO.csv` pelo nome do seu arquivo:
-
-```bash
-python scripts/ingestao.py dados/NOME_DO_ARQUIVO.csv
 ```
 
 ## Status
